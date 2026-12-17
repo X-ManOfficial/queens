@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include "queens.h"
 #include "brute_force.h"
+#include "backtracking.h"
 
+int S[16], R[31], L[31], Q[16];                                        // флаги из лекции; R сдвинут на +15 (в C нет отрицательных индексов)
 int k, count;
 
 int main() {
@@ -25,7 +27,7 @@ int main() {
 
     printf("\n");
 
-    BruteForce();
+    Backtracking(0);
 
     printf("For a board with a size of %dx%d cell%s, there %s %d way%s "
            "to place %d queen%s so that no two queens capture each other!\n",
