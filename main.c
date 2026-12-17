@@ -5,6 +5,7 @@
 
 int S[16], R[31], L[31], Q[16];                                        // флаги из лекции; R сдвинут на +15 (в C нет отрицательных индексов)
 int k, count;
+char show;
 
 int main() {
     int par, method;
@@ -38,6 +39,21 @@ int main() {
         par = scanf("%c", &ch); }
     if (method != 1 && method != 2) {
         printf("Invalid input: answer must be 1 or 2!\n");
+        return 0; }
+
+    printf("Display solutions? (Y/N): ");
+    par = scanf("%c", &show);
+    if (par != 1) {
+        printf("Invalid input: need to enter Y or N!\n");
+        return 0; }
+    par = scanf("%c", &ch);
+    while (par == 1 && ch != '\n') {
+        if (ch != ' ' && ch != '\t') {
+            printf("Invalid input: extra characters after the answer are not allowed!\n");
+            return 0; }
+        par = scanf("%c", &ch); }
+    if (show != 'y' && show != 'Y' && show != 'n' && show != 'N') {
+        printf("Invalid input: answer must be Y or N!\n");
         return 0; }
 
     printf("\n");

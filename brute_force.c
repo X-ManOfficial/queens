@@ -22,8 +22,15 @@ void BruteForce(void) {                                                // пол
                              i / k - i % k == j / k - j % k ||
                              i / k + i % k == j / k + j % k))
                             i = k * k, j = k * k;                      // бой: перешагиваем оба цикла
-            if (i == k * k)                                            // ни одной пары с боем — решение
-                count++; }
+            if (i == k * k) {                                          // ни одной пары с боем — решение
+                count++;
+                if (show == 'y' || show == 'Y') {
+                    printf("Solution %d:\n", count);
+                    for (i = 0; i < k; i++) {
+                        for (j = 0; j < k; j++)
+                            printf("%c ", Q[i][j] ? 'Q' : '-');
+                        printf("\n"); }
+                    printf("\n"); } } }
         for (j = 0; j < k * k && Q[j / k][j % k] == 1; j++)            // двоичный одометр по клеткам
             Q[j / k][j % k] = 0;                                       // перенос: младшие единицы гаснут
         if (j < k * k)
