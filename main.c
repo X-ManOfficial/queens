@@ -1,7 +1,36 @@
 #include <stdio.h>
+#include "queens.h"
+#include "brute_force.h"
 
-int main()
-{
-    printf("Hello World!\n");
-    return 0;
-}
+int k, count;
+
+int main() {
+    int par;
+    char ch;
+
+    printf("Enter an integer: ");
+    par = scanf("%d", &k);
+    if (par != 1) {
+        printf("Invalid input: need to enter an integer!\n");
+        return 0; }
+    par = scanf("%c", &ch);
+    while (par == 1 && ch != '\n') {
+        if (ch != ' ' && ch != '\t') {
+            printf("Invalid input: extra characters after the integer are not allowed!\n");
+            return 0; }
+        par = scanf("%c", &ch); }
+    if (k < 1 || k > 16) {
+        printf("Invalid input: must be between 1 and 16 queens!\n");
+        return 0; }
+
+    printf("\n");
+
+    BruteForce();
+
+    printf("For a board with a size of %dx%d cell%s, there %s %d way%s "
+           "to place %d queen%s so that no two queens capture each other!\n",
+           k, k, k == 1 ? "" : "s",
+           count == 1 ? "is" : "are", count, count == 1 ? "" : "s",
+           k, k == 1 ? "" : "s");
+
+    return 0; }
