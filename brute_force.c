@@ -1,12 +1,9 @@
 #include <stdio.h>
-#include "queens.h"
 #include "brute_force.h"
 
-void BruteForce(void) {                                                // полный перебор по клеткам, проверка матрицей
-    int Q[k][k];                                                       // матрица доски: 0 — пусто, 1 — ферзь
+void BruteForce(int k, int *count, char show) {                        // полный перебор по клеткам, проверка матрицей
+    int Q[16][16] = {0};                                                       // матрица доски: 0 — пусто, 1 — ферзь
     int i, j = 0;
-    for (i = 0; i < k * k; i++)
-        Q[i / k][i % k] = 0;                                           // пустая доска — нулевой вариант счётчика
     while (j < k * k) {
         for (i = 0; i < k; i++) {                                      // в каждой строке обязан стоять ферзь
             for (j = 0; j < k && Q[i][j] == 0; j++);
@@ -22,10 +19,10 @@ void BruteForce(void) {                                                // пол
                              i / k - i % k == j / k - j % k ||
                              i / k + i % k == j / k + j % k))
                             i = k * k, j = k * k;                      // бой: перешагиваем оба цикла
-            if (i == k * k) {                                          // ни одной пары с боем — решение
-                count++;
+            if (i == k * k) {                                          // k * k — лишь при естественном выходе: решение
+                (*count)++;
                 if (show == 'y' || show == 'Y') {
-                    printf("Solution %d:\n", count);
+                    printf("Solution %d:\n", *count);
                     for (i = 0; i < k; i++) {
                         for (j = 0; j < k; j++)
                             printf("%c ", Q[i][j] ? 'Q' : '-');

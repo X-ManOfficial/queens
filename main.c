@@ -1,15 +1,11 @@
 #include <stdio.h>
-#include "queens.h"
 #include "brute_force.h"
 #include "backtracking.h"
 
-int S[16], R[31], L[31], Q[16];                                        // флаги из лекции; R сдвинут на +15 (в C нет отрицательных индексов)
-int k, count;
-char show;
-
 int main() {
-    int par, method;
-    char ch;
+    int par, method, k, count = 0;
+    char ch, show;
+    int S[16] = {0}, R[31] = {0}, L[31] = {0}, Q[16] = {0};                // флаги из лекции; R сдвинут на +15 (в C нет отрицательных индексов)
 
     printf("Enter an integer: ");
     par = scanf("%d", &k);
@@ -59,9 +55,9 @@ int main() {
     printf("\n");
 
     if (method == 1)
-        BruteForce();
-    else {
-        Backtracking(0); }
+        BruteForce(k, &count, show);
+    else
+        Backtracking(0, k, S, R, L, Q, &count, show);
 
     printf("For a board with a size of %dx%d cell%s, there %s %d way%s "
            "to place %d queen%s so that no two queens capture each other!\n",

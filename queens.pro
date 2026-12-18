@@ -10,5 +10,4 @@ SOURCES += \
 
 HEADERS += \
     backtracking.h \
-    brute_force.h \
-    queens.h
+    brute_force.h
